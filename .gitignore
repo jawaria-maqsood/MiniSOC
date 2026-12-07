@@ -1,0 +1,9 @@
+cd ~/MiniSOC
+cat > .gitignore << 'EOF'
+venv/
+__pycache__/
+*.pyc
+database/minisoc.db
+models/isolation_forest.pkl
+.DS_Store
+EOF

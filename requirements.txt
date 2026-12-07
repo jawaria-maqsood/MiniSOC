@@ -1,0 +1,6 @@
+scapy
+flask
+flask-socketio
+pandas
+scikit-learn
+joblib

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiniSOC — Real-Time Threat Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">◈</span>
+    <div>
+      <h1>MiniSOC</h1>
+      <p>Real-Time Network Threat Detection &amp; Risk Scoring</p>
+    </div>
+  </div>
+  <div class="status-pill" id="connection-status">
+    <span class="dot"></span> Connecting…
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- 1. Top Cards -->
+  <section class="cards" aria-label="Threat summary">
+    <div class="card">
+      <span class="card-label">Total Threats</span>
+      <span class="card-value" id="stat-total">0</span>
+    </div>
+    <div class="card card-critical">
+      <span class="card-label">Critical</span>
+      <span class="card-value" id="stat-critical">0</span>
+    </div>
+    <div class="card card-high">
+      <span class="card-label">High Risk</span>
+      <span class="card-value" id="stat-high">0</span>
+    </div>
+    <div class="card card-status">
+      <span class="card-label">Network Monitoring</span>
+      <span class="card-value" id="monitoring-status">ACTIVE</span>
+    </div>
+  </section>
+
+  <div class="grid-2col">
+
+    <!-- 2. Live Incident Feed -->
+    <section class="panel" aria-label="Live incident feed">
+      <div class="panel-header">
+        <h2>Live Incident Feed</h2>
+        <div class="filter-group" id="severity-filter">
+          <button class="filter-btn active" data-severity="ALL">All</button>
+          <button class="filter-btn" data-severity="CRITICAL">Critical</button>
+          <button class="filter-btn" data-severity="HIGH">High</button>
+          <button class="filter-btn" data-severity="MEDIUM">Medium</button>
+          <button class="filter-btn" data-severity="LOW">Low</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Source IP</th>
+              <th>Alert</th>
+              <th>Risk</th>
+            </tr>
+          </thead>
+          <tbody id="incident-table-body">
+            <tr class="empty-row"><td colspan="4">Waiting for traffic…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Selected Incident Details -->
+    <section class="panel" aria-label="Incident details">
+      <div class="panel-header">
+        <h2>Incident Details</h2>
+      </div>
+      <div id="incident-detail" class="incident-detail empty">
+        <p class="placeholder">Select an incident from the feed to see details.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="grid-2col">
+
+    <!-- 3. Risk Distribution -->
+    <section class="panel" aria-label="Risk distribution">
+      <div class="panel-header">
+        <h2>Risk Distribution</h2>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="risk-chart"></canvas>
+      </div>
+    </section>
+
+    <!-- 4. Top Suspicious Sources -->
+    <section class="panel" aria-label="Top suspicious sources">
+      <div class="panel-header">
+        <h2>Top Suspicious Sources</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Source IP</th>
+              <th>Incidents</th>
+            </tr>
+          </thead>
+          <tbody id="top-sources-body">
+            <tr class="empty-row"><td colspan="2">No data yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<footer class="footer">
+  MiniSOC — For defensive cybersecurity research and controlled environments only.
+</footer>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
